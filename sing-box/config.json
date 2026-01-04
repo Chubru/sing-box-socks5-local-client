@@ -1,0 +1,67 @@
+{
+  "log": {
+    "level": "info",
+    "timestamp": true
+  },
+  "experimental": {
+    "clash_api": {
+      "external_controller": ":9090",
+      "secret": "",
+      "external_ui": "dashboard"
+    }
+  },
+
+  "dns": {
+    "cache_capacity": 1024,
+    "strategy": "ipv4_only",
+    "servers": [
+      {
+        "type": "udp",
+        "tag": "google-udp",
+        "server": "8.8.8.8",
+        "server_port": 53,
+        "detour": "wg-ep"
+      }
+    ]
+  },
+  "inbounds": [
+    {
+      "type": "socks",
+      "tag": "socks-in",
+      "listen": "0.0.0.0",
+      "listen_port": 1080
+    }
+  ],
+
+  "endpoints": [],
+
+  "outbounds": [
+    {
+      "type": "selector",
+      "tag": "selector",
+      "outbounds": ["wg-ep", "direct"],
+      "default": "wg-ep",
+      "interrupt_exist_connections": true
+    },
+    {
+      "type": "direct",
+      "tag": "direct"
+    }
+  ],
+
+    "route": {
+      "rules": [
+        {
+          "domain_suffix": ["ru","рф","su"],
+          "action": "route",
+          "outbound": "direct"
+        },
+        {
+          "inbound": ["socks-in"],
+          "action": "route",
+          "outbound": "selector"
+        }
+      ],
+      "final": "selector"
+    }
+}
