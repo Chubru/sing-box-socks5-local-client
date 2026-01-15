@@ -33,7 +33,33 @@
     }
   ],
 
-  "endpoints": [],
+  "endpoints": [
+    {
+      "type": "wireguard",
+      "tag": "wg-ep",
+      "system": false,
+      "address": [
+        "address/32"
+      ],
+
+      "private_key": "key=",
+      "peers": [
+        {
+          "address": "server",
+          "port": port,
+
+          "public_key": "key=",
+          "pre_shared_key":"key=",
+
+          "allowed_ips": [
+            "0.0.0.0/0"
+          ],
+
+          "persistent_keepalive_interval": 25
+        }
+      ]
+    }
+  ],
 
   "outbounds": [
     {
