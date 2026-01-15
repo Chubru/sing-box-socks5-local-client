@@ -1,6 +1,6 @@
 {
   "log": {
-    "level": "info",
+    "level": "debug",
     "timestamp": true
   },
   "experimental": {
@@ -21,8 +21,19 @@
         "server": "8.8.8.8",
         "server_port": 53,
         "detour": "wg-ep"
+      },
+      {
+      "type": "local",
+      "tag": "local"
       }
-    ]
+    ],
+    "rules": [
+    {
+      "domain_suffix": ["ru","рф","su"],
+      "server": "local"
+    }
+  ],
+  "final": "google-udp"
   },
   "inbounds": [
     {
